@@ -17,7 +17,10 @@ button, input, textarea, select { font-family: inherit; }
   --coral:   #F39878;
   --coral-d: #E8825F;
   --periw:   #96A1D2;
+  --indigo:  #597BBD;
   --olive:   #989C6F;
+  --sage:    #EBF1DB;
+  --green-deep: #566041;
   --ink:     #403E3F;
   --ink-bg:  #2B2826; /* dark section backgrounds */
   --ink-s:   #6B6869;

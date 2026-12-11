@@ -16,6 +16,18 @@
   to = "/recursos"
   status = 301
 
+[[redirects]]
+  from = "/recursos"
+  to = "/coaching#gratis"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/recursos/*"
+  to = "/coaching#gratis"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/assets/*"
   [headers.values]

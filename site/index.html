@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Host-to-Host — Mejores reseñas, menos plata quemada</title>
-  <meta name="description" content="9 años como Superhost en Colombia. Productos seleccionados por experiencia real. Descargá los 5 esenciales gratis.">
+  <title>Host-to-Host — Crea y administra tu alojamiento de rentas cortas</title>
+  <meta name="description" content="Guías gratis, clases cortas y asesoría uno a uno para anfitriones en Colombia. Nueve años con mis propios alojamientos de rentas cortas.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Archivo:wght@500;600;700&family=Shantell+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -30,140 +30,167 @@
     */
 
     /* Entrance-hidden states — motion mode only, revealed by GSAP */
-    html.motion .hero-content,
-    html.motion .hero-media,
-    html.motion .hero-note { visibility: hidden; }
+    html.motion .hero-kicker,
+    html.motion .hero-h1,
+    html.motion .hero-doors { visibility: hidden; }
 
-    /* ── HERO — Mafe's voice, photo behind, cream wash over the left ── */
+    /* ── HERO — el texto compuesto dentro de la foto ── */
     .hero {
       position: relative;
-      min-height: 100dvh;
-      max-height: 96rem;
-      background: var(--cream);
-      display: flex;
-      align-items: center;
+      container-type: inline-size;
+      background: var(--ink-bg);
+      aspect-ratio: 1800 / 1013;
       overflow: hidden;
-      padding: 14rem 6.4rem 10rem;
+      isolation: isolate;
     }
-
-    .hero-media {
+    .hero-img {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 42%;
       z-index: 0;
     }
-
-    .hero-img {
-      width: 100%;
-      height: 112%; /* parallax headroom */
-      object-fit: cover;
-      object-position: center;
-    }
-    .hero--noimg .hero-media { display: none; }
-
-    /* Legibility wash — cream, strongest over the text */
-    .hero::before {
+    /* dos velos suaves: arriba para el titular, abajo para los botones */
+    .hero::before, .hero::after {
       content: '';
       position: absolute;
-      inset: 0;
+      left: 0; right: 0;
       z-index: 1;
-      background: linear-gradient(105deg, rgba(252,243,233,0.97) 0%, rgba(252,243,233,0.9) 34%, rgba(252,243,233,0.55) 58%, rgba(252,243,233,0) 80%),
-                  linear-gradient(to bottom, rgba(252,243,233,0.85) 0%, rgba(252,243,233,0) 32%);
       pointer-events: none;
     }
-    .hero--noimg::before {
-      background: radial-gradient(circle at 70% 45%, rgba(232,130,95,0.08) 0%, rgba(232,130,95,0) 55%);
+    .hero::before {
+      top: 0; height: 34%;
+      background: linear-gradient(to bottom, rgba(26,32,24,0.74) 0%, rgba(26,32,24,0.3) 62%, rgba(26,32,24,0) 100%);
+    }
+    .hero::after {
+      bottom: 0; height: 40%;
+      background: linear-gradient(to top, rgba(26,22,20,0.9) 0%, rgba(26,22,20,0.55) 42%, rgba(26,22,20,0) 100%);
     }
 
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      min-width: 0;
-      max-width: 66rem;
-    }
-
-    .hero-content .c-label { margin-bottom: 3.2rem; }
-
-    .hero-h1 {
-      font-family: var(--font-display);
-      font-size: clamp(4.4rem, 5.2vw, 7.2rem);
-      font-weight: 300;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      text-wrap: balance;
-      margin-bottom: 2.4rem;
-    }
-
-    .hero-h1 em { font-style: italic; color: var(--coral-d); }
-
-    .hero-sub {
-      font-size: 1.75rem;
-      color: var(--ink-s);
-      line-height: 1.7;
-      max-width: 40ch;
-      margin-bottom: 3.6rem;
-    }
-
-    .hero-ctas {
-      display: flex;
-      flex-direction: row;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      padding: 1.4rem 2.4rem;
-      background: var(--coral-d);
-      color: var(--white);
-      font-size: 1.5rem;
-      font-weight: 500;
-      border-radius: 2px;
-      transition: background 0.4s cubic-bezier(0.32,0.72,0,1), transform 0.25s;
-    }
-    .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
-    .btn-primary:active { transform: scale(0.98); }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      padding: 1.4rem 2.4rem;
-      background: transparent;
-      color: var(--ink);
-      font-size: 1.5rem;
-      font-weight: 400;
-      border: 1px solid rgba(64,62,63,0.2);
-      border-radius: 2px;
-      transition: border-color 0.3s, background 0.3s;
-    }
-    .btn-secondary:hover { border-color: var(--ink); background: rgba(64,62,63,0.04); }
-
-    /* Mafe's handwritten annotation, pinned over the photo */
-    .hero-note {
+    .hero-kicker {
       position: absolute;
       z-index: 2;
-      bottom: 4.8rem;
-      right: 4.8rem;
-      background: var(--white);
-      padding: 2rem 2.8rem;
-      border-left: 3px solid var(--coral);
-      max-width: 28rem;
+      top: 9.5cqw; left: 5cqw;
+      font-family: var(--font-label);
+      font-size: 1.15cqw;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(252,243,233,0.82);
+      margin: 0;
     }
-    .hero-note-q {
+
+    .hero-h1 { margin: 0; }
+
+    /* arriba, sobre los estantes */
+    .hero-h1 .h1-top {
+      position: absolute;
+      z-index: 2;
+      top: 12.4cqw; left: 5cqw;
+      max-width: 38cqw;
+      font-family: var(--font-display);
+      font-size: 3.5cqw;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--cream);
+      text-shadow: 0 0.1cqw 0.9cqw rgba(18,22,16,0.72), 0 0 2.4cqw rgba(18,22,16,0.5);
+    }
+
+    /* al frente de Mafe */
+    .hero-h1 .h1-hand {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 25cqw;
+      transform: translateX(-50%);
+      width: 72cqw;
+      text-align: center;
       font-family: var(--font-hand);
-      font-size: 1.9rem;
-      line-height: 1.35;
-      color: var(--ink);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 7.6cqw;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: var(--periw);
+      text-shadow: 0 0.12cqw 0.7cqw rgba(18,20,30,0.85), 0 0 2cqw rgba(18,20,30,0.6);
     }
-    .hero-note-a {
-      font-size: 1.2rem;
-      color: var(--ink-s);
-      margin-top: 0.8rem;
-      letter-spacing: 0.04em;
+
+    .hero-doors {
+      position: absolute;
+      z-index: 2;
+      left: 5cqw; right: 5cqw;
+      bottom: 4cqw;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1cqw;
+    }
+    .door {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3cqw;
+      min-width: 0;
+      padding: 1.5cqw 1.8cqw;
+      text-decoration: none;
+      background: rgba(252,243,233,0.12);
+      border: 1px solid rgba(252,243,233,0.4);
+      backdrop-filter: blur(10px);
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    .door:hover, .door:focus-visible {
+      background: rgba(252,243,233,0.22);
+      border-color: var(--cream);
+      transform: translateY(-0.3cqw);
+    }
+    .door--main { background: var(--coral-d); border-color: var(--coral-d); }
+    .door--main:hover, .door--main:focus-visible { background: var(--coral); border-color: var(--coral); }
+    .door-k {
+      font-family: var(--font-label);
+      font-size: 0.85cqw; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(252,243,233,0.78);
+    }
+    .door-h {
+      font-family: var(--font-display);
+      font-size: 1.55cqw; font-weight: 600; line-height: 1.18;
+      color: var(--cream);
+    }
+
+    /* en pantallas angostas el texto dentro de la foto queda ilegible:
+       foto entera arriba, texto y botones debajo sobre tinta */
+    @media (max-width: 760px) {
+      .hero {
+        aspect-ratio: auto;
+        display: flex;
+        flex-direction: column;
+        padding: 7.2rem 0 0;
+      }
+      .hero-img {
+        position: relative;
+        height: auto;
+        aspect-ratio: 1800 / 1013;
+      }
+      .hero::before, .hero::after { display: none; }
+      .hero-kicker,
+      .hero-h1 .h1-top,
+      .hero-h1 .h1-hand,
+      .hero-doors { position: static; transform: none; width: auto; max-width: 100%; }
+      .hero-kicker { font-size: 1.2rem; padding: 4rem 2.4rem 0; }
+      .hero-h1 .h1-top {
+        display: block; font-size: 2.8rem; padding: 1.6rem 2.4rem 0; text-shadow: none;
+      }
+      .hero-h1 .h1-hand {
+        display: block; font-size: 5rem; text-align: left;
+        padding: 1.2rem 2.4rem 0; text-shadow: none; color: var(--periw);
+      }
+      .hero-doors {
+        grid-template-columns: 1fr; gap: 1.2rem; padding: 3.2rem 2.4rem 4.8rem;
+      }
+      .door { padding: 2rem 2.4rem; gap: 0.5rem; }
+      .door-k { font-size: 1.1rem; }
+      .door-h { font-size: 2rem; }
     }
 
     /* ── MARQUEE — editorial ticker between hero and lead ── */
@@ -235,6 +262,228 @@
       line-height: 1.75;
       max-width: 54ch;
     }
+
+    /* ── HISTORIA — el texto sobre la foto de la cabaña ── */
+    .historia {
+      position: relative;
+      container-type: inline-size;
+      background: var(--ink-bg);
+      width: 100%;
+      min-height: min(74.9vw, 86rem);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .historia-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 50%;
+      z-index: 0;
+    }
+    .historia::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(95deg,
+        rgba(24,21,19,0.93) 0%,
+        rgba(24,21,19,0.86) 30%,
+        rgba(24,21,19,0.45) 50%,
+        rgba(24,21,19,0) 68%);
+      pointer-events: none;
+    }
+    .historia-texto {
+      position: relative;
+      z-index: 2;
+      max-width: min(46cqw, 62rem);
+      padding: clamp(4rem, 7cqw, 9rem) 0 clamp(4rem, 6cqw, 8rem) clamp(2.4rem, 5cqw, 7rem);
+    }
+    .historia-texto .c-label { color: rgba(252,243,233,0.68); }
+    .historia-h {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 4cqw, 5.2rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--cream);
+      margin: 1.6cqw 0 0;
+    }
+    .historia-h em { font-style: normal; color: var(--periw); }
+    .historia-p {
+      font-size: 1.5cqw;
+      line-height: 1.65;
+      color: rgba(252,243,233,0.82);
+      margin: 1.6cqw 0 0;
+      max-width: 40ch;
+    }
+    .historia-quote {
+      font-family: var(--font-hand);
+      font-size: clamp(2.2rem, 2.2cqw, 2.9rem);
+      line-height: 1.3;
+      color: var(--periw);
+      margin: 2.4cqw 0 0;
+      padding-left: 1.6cqw;
+      border-left: 2px solid var(--coral);
+      max-width: 26ch;
+    }
+    .historia-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(0.8rem, 0.8cqw, 1.1rem);
+      margin-top: clamp(2.4rem, 2.8cqw, 3.6rem);
+      padding: clamp(1.2rem, 1.2cqw, 1.6rem) clamp(2rem, 2cqw, 2.6rem);
+      border: 1px solid rgba(252,243,233,0.4);
+      font-family: var(--font-label);
+      font-size: clamp(1.1rem, 1.05cqw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      transition: background .16s ease, border-color .16s ease;
+    }
+    .historia-cta:hover, .historia-cta:focus-visible {
+      background: rgba(252,243,233,0.14);
+      border-color: var(--cream);
+    }
+    .historia-cta svg { width: clamp(1.4rem, 1.5cqw, 1.9rem); height: clamp(1.4rem, 1.5cqw, 1.9rem); }
+
+    @media (max-width: 760px) {
+      .historia {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .historia-img { position: relative; height: auto; aspect-ratio: 4 / 3; }
+      .historia::before { display: none; }
+      .historia-texto { max-width: 100%; padding: 4rem 2.4rem 5.6rem; }
+      .historia-h { font-size: 3.2rem; margin-top: 1.6rem; }
+      .historia-p { font-size: 1.6rem; margin-top: 1.6rem; }
+      .historia-quote { font-size: 2.2rem; margin-top: 2.4rem; padding-left: 1.6rem; }
+      .historia-cta { font-size: 1.2rem; gap: 0.8rem; margin-top: 2.8rem; padding: 1.4rem 2rem; }
+      .historia-cta svg { width: 1.6rem; height: 1.6rem; }
+    }
+
+    /* ── TIENDA — paleta del brand kit: fondo sage, título verde, acento coral ── */
+    #tienda .products-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 5.6rem;
+    }
+    #tienda .s-label { color: var(--green-deep); }
+    #tienda .s-h2 { color: var(--green-deep); margin-bottom: 0; }
+    #tienda .s-h2 em { color: var(--olive); font-style: normal; }
+    #tienda .s-body { font-size: 1.8rem; line-height: 1.6; color: var(--ink); max-width: 44ch; }
+
+    .shop-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 2.4rem;
+      padding: 1.3rem 2.2rem;
+      border: 1px solid var(--green-deep);
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      text-decoration: none;
+      transition: background .16s ease, color .16s ease;
+    }
+    .shop-link:hover, .shop-link:focus-visible { background: var(--green-deep); color: var(--sage); }
+    .shop-link svg { width: 1.6rem; height: 1.6rem; }
+
+    /* fichas parejas: misma altura, precios alineados */
+    .prod { display: flex; flex-direction: column; }
+    .prod-img-wrap { background: rgba(86,96,65,0.08); }
+    .prod-body { display: flex; flex-direction: column; flex: 1; padding: 1.8rem 0 0; }
+    #tienda .prod-name { color: var(--ink); margin: 0; }
+    .prod-foot {
+      margin-top: auto;
+      padding-top: 1.6rem;
+      border-top: 1px solid rgba(86,96,65,0.18);
+    }
+    .tienda-aviso a {
+      color: var(--olive);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      font-weight: 600;
+    }
+    .tienda-aviso a:hover { color: var(--ink); }
+    .tienda-aviso {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 1.4rem;
+      line-height: 1.5;
+      color: var(--olive);
+      border-left: 2px solid var(--olive);
+      padding-left: 1.2rem;
+    }
+    #tienda .prod-price { color: var(--ink); }
+    #tienda .prod-cta { color: var(--coral-d); }
+
+    /* el FAQ deja el beige */
+    .faq { background: var(--white); }
+
+    @media (max-width: 900px) {
+      #tienda .products-header { grid-template-columns: 1fr; gap: 2.4rem; align-items: start; }
+    }
+
+    /* ── COLLAGE — las tarjetas de lo que se regala ── */
+    .collage {
+      position: relative;
+      margin-top: 4.8rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+    .cl {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-width: 0;
+      padding: 1.8rem 2rem;
+      border-radius: 1.4rem;
+      background: rgba(252,243,233,0.07);
+      border: 1px solid rgba(252,243,233,0.16);
+      backdrop-filter: blur(6px);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .collage:hover .cl { transform: rotate(0deg) translateY(0); }
+    .cl--1 { transform: rotate(-2.2deg); background: rgba(150,161,210,0.16); border-color: rgba(150,161,210,0.4); }
+    .cl--2 { transform: rotate(1.6deg); }
+    .cl--3 { transform: rotate(-1.2deg); }
+    .cl--4 { transform: rotate(2deg); background: rgba(243,152,120,0.14); border-color: rgba(243,152,120,0.38); }
+    .cl--5 { transform: rotate(-1.6deg); grid-column: 1 / -1; }
+    .cl-k {
+      font-family: var(--font-label);
+      font-size: 1.05rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--periw);
+    }
+    .cl-h {
+      font-family: var(--font-display);
+      font-size: 1.9rem; font-weight: 600; line-height: 1.2;
+      color: var(--cream);
+    }
+    .cl-list { list-style: none; margin: 0; padding: 0; }
+    .cl-list li { font-size: 1.35rem; line-height: 1.45; color: rgba(252,243,233,0.62); }
+
+    @media (max-width: 900px) {
+      .collage { grid-template-columns: 1fr; margin-top: 3.2rem; }
+      .cl--5 { grid-column: auto; }
+      .cl { transform: none; }
+    }
+
+    /* la historia: el cuerpo se lee más grande */
+    .historia-p { font-size: clamp(1.6rem, 1.75cqw, 2.1rem); }
+    @media (max-width: 760px) { .historia-p { font-size: 1.7rem; } }
 
     /* ── LEAD MAGNET ── */
     .lead {
@@ -319,7 +568,7 @@
 
     /* ── PRODUCTS — pinned horizontal shelf on desktop ── */
     .products-section {
-      background: var(--cream);
+      background: var(--sage);
       padding: 0 0 12rem;
       overflow: hidden;
     }
@@ -869,7 +1118,7 @@
     /* ── FAQ ── */
     .faq {
       padding: 16rem 6.4rem;
-      background: var(--cream-d);
+      background: var(--white);
     }
 
     .faq-grid {
@@ -1160,128 +1409,237 @@
   <nav class="nav">
     <a href="/" class="nav-logo"><img src="assets/logo-lockup-ink.png" alt="Host-to-Host"></a>
     <ul class="nav-links">
-      <li><a href="/recursos">Recursos</a></li>
-      <li><a href="https://tienda.hosttohost.co/">Tienda</a></li>
-      <li><a href="/coaching">Coaching</a></li>
-      <li><a href="https://tienda.hosttohost.co/" class="nav-cta">Ir a la tienda</a></li>
+      <li><a href="https://tienda.hosttohost.co/">Los recomendados de Mafe</a></li>
+      <li><a href="/coaching">Aprende</a></li>
+      <li><a href="/coaching#sesion" class="nav-cta">Reserva tu 1:1</a></li>
     </ul>
   </nav>
 
   <!-- HERO — Mafe's voice, photo behind -->
   <header class="hero">
-    <div class="hero-media">
-      <img class="hero-img"
-        src="assets/hero-cocina.jpg"
-        alt="Interior de Airbnb en Colombia"
-        onerror="this.closest('.hero').classList.add('hero--noimg')">
-    </div>
-    <div class="hero-content">
-      <p class="c-label">Superhost · Medellín · 9 años</p>
-      <h1 class="hero-h1">
-        Mejores reseñas, <br>menos plata quemada. <br>Te cuento cómo <br>lo logré siendo <br><em>Superhost.</em>
-      </h1>
-      <p class="hero-sub">
-        Para simplificar tu vida como anfitrión. Productos seleccionados por experiencia real. Te llegan en días, desde Colombia — sin aranceles ni esperas de importación.
-      </p>
-      <div class="hero-ctas">
-        <a href="#lead" class="btn-primary">Descargá los 5 esenciales ↓</a>
-        <a href="#tienda" class="btn-secondary">Ver la tienda →</a>
-      </div>
-    </div>
-    <div class="hero-note">
-      <p class="hero-note-q">"Aprendí a las malas — para que vos no tengas que aprender solo."</p>
-      <p class="hero-note-a">— Mafe</p>
+    <img class="hero-img" src="assets/hero-mafe-productos.jpg"
+      alt="Mafe sentada frente a su computador, rodeada de los productos que usa en sus alojamientos"
+      loading="eager" decoding="async" width="1800" height="1013">
+
+    <p class="hero-kicker">9 años · 4 alojamientos propios</p>
+
+    <h1 class="hero-h1">
+      <span class="h1-top">Crea y administra tu alojamiento de rentas cortas</span>
+      <em class="h1-hand">sin morir en el intento.</em>
+    </h1>
+
+    <div class="hero-doors">
+      <a class="door" href="https://tienda.hosttohost.co/">
+        <span class="door-k">Para tu alojamiento</span>
+        <span class="door-h">Los recomendados de Mafe</span>
+      </a>
+      <a class="door" href="/coaching#clases">
+        <span class="door-k">Aprende a tu ritmo</span>
+        <span class="door-h">Guías y cursos</span>
+      </a>
+      <a class="door door--main" href="/coaching#sesion">
+        <span class="door-k">Conmigo, en vivo</span>
+        <span class="door-h">Reserva tu 1:1</span>
+      </a>
     </div>
   </header>
 
-  <!-- MARQUEE — editorial ticker -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-group">
-        <span class="marquee-item">9 años Superhost</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Medellín · Guatapé</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Probado en propiedades reales</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Sin aranceles sorpresa</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Disponible en Colombia</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Curaduría de Mafe</span><span class="marquee-dot"></span>
+  <!-- MAFE — Proof the system works -->
+  <!-- PRODUCTS — pinned horizontal shelf -->
+  <section class="products-section" id="tienda">
+    <div class="products-header">
+      <div>
+        <p class="c-label s-label">Los recomendados de Mafe</p>
+        <h2 class="s-h2">Los productos que compro<br><em>para mis alojamientos.</em></h2>
       </div>
-      <div class="marquee-group">
-        <span class="marquee-item">9 años Superhost</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Medellín · Guatapé</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Probado en propiedades reales</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Sin aranceles sorpresa</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Disponible en Colombia</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Curaduría de Mafe</span><span class="marquee-dot"></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- PROBLEM — pinned headline, scrolling evidence -->
-  <section class="problem" id="problema">
-    <div class="problem-inner">
-
-      <div class="problem-layout">
-
-        <div class="problem-left">
-          <h2 class="problem-h2">Ser buen anfitrión<br><strong>no alcanza.</strong></h2>
-          <p class="problem-sub">El conocimiento que nadie te enseña, <strong>lo pagás de tu bolsillo</strong> — y se nota en tus reseñas.</p>
-        </div>
-
-        <div class="problem-right">
-
-          <div class="pp-item">
-            <span class="pp-num">01</span>
-            <div class="pp-body">
-              <h3 class="pp-h">Todo está disperso</h3>
-              <p class="pp-p">Toallas en un lugar.<br>Copas en otro.<br>Amenities online.</p>
-              <p class="pp-p">Equipar una propiedad termina siendo un proyecto aparte.</p>
-            </div>
-          </div>
-
-          <div class="pp-item">
-            <span class="pp-num">02</span>
-            <div class="pp-body">
-              <h3 class="pp-h">Los costos son invisibles</h3>
-              <p class="pp-p">Envíos.<br>Aranceles.<br>IVA.</p>
-              <p class="pp-p">El precio real aparece después.</p>
-            </div>
-          </div>
-
-          <div class="pp-item">
-            <span class="pp-num">03</span>
-            <div class="pp-body">
-              <h3 class="pp-h">La calidad se aprende a prueba y error</h3>
-              <p class="pp-p">No sabés si va a durar.<br>No sabés si va a funcionar.</p>
-              <p class="pp-p">Y los errores salen caros.</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
+      <p class="s-body">Después de tanto luchar buscando los productos ideales para mis alojamientos, me casé con estos. Ya hice todo el trabajo de probarlos por ti.<br><span class="tienda-aviso">La tienda abre pronto. <a href="https://tienda.hosttohost.co/">Únete a la lista de espera</a> y te aviso apenas llegue.</span></p>
+        <a href="https://tienda.hosttohost.co/" class="shop-link">Ver los recomendados de Mafe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
     </div>
 
-    <img class="problem-bg" src="assets/problema-still-life.jpg" alt="" aria-hidden="true">
+    <div class="products-track">
+      <article class="prod">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="assets/producto-copas.jpg"
+            alt="Copa de vino dorada sobre mesa de madera oscura, a la luz de una vela"
+            loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <h3 class="prod-name">Copas de vino irrompibles</h3>
+          <p class="prod-note">Nunca más vidrio roto a las 11 de la noche.</p>
+          <div class="prod-foot">
+            <span class="prod-price">100.000 COP</span>
+            <a href="https://tienda.hosttohost.co/products/vasos-irrompibles" class="prod-cta">Ver →</a>
+          </div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="assets/producto-cubiertos.jpg"
+            alt="Set de cubiertos dorados sobre mesa de madera oscura con plato negro"
+            loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <h3 class="prod-name">Cubertería</h3>
+          <p class="prod-note">Para que la mesa se vea pensada.</p>
+          <div class="prod-foot">
+            <span class="prod-price">98.000 COP</span>
+            <a href="https://tienda.hosttohost.co/products/cuberteria" class="prod-cta">Ver →</a>
+          </div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://cdn.shopify.com/s/files/1/0778/4123/6167/files/kitchen_utensils_beige_1_06a74402-c331-4654-9f37-631aedd78b25.png?v=1780958866&amp;width=800"
+            alt="Set de utensilios de cocina en beige: espátula, cucharón, pinzas y pala"
+            loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <h3 class="prod-name">Utensilios de cocina</h3>
+          <p class="prod-note">Una cocina lista para cocinar, no solo para hervir agua.</p>
+          <div class="prod-foot">
+            <span class="prod-price">80.000 COP</span>
+            <a href="https://tienda.hosttohost.co/products/utensilios-de-cocina" class="prod-cta">Ver →</a>
+          </div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://cdn.shopify.com/s/files/1/0778/4123/6167/files/BBQ_utensils_1.png?v=1780693455&amp;width=800"
+            alt="Set de utensilios de BBQ en acero: pinzas, espátula y tenedor"
+            loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <h3 class="prod-name">Utensilios BBQ</h3>
+          <p class="prod-note">La zona de afuera que alarga la estadía.</p>
+          <div class="prod-foot">
+            <span class="prod-price">90.000 COP</span>
+            <a href="https://tienda.hosttohost.co/products/utensilios-bbq" class="prod-cta">Ver →</a>
+          </div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://cdn.shopify.com/s/files/1/0778/4123/6167/files/candles.png?v=1780696745&amp;width=800"
+            alt="Pack de velas sin aroma sobre una mesa de madera"
+            loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <h3 class="prod-name">Velas</h3>
+          <p class="prod-note">El detalle que cambia la primera impresión.</p>
+          <div class="prod-foot">
+            <span class="prod-price">80.000 COP</span>
+            <a href="https://tienda.hosttohost.co/products/velas" class="prod-cta">Ver →</a>
+          </div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="assets/producto-petalos.jpg"
+            alt="Pétalos de rosa rojos sobre una cama tendida en tonos crema"
+            loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <h3 class="prod-name">Pétalos</h3>
+          <p class="prod-note">Para el aniversario que no te avisaron.</p>
+          <div class="prod-foot">
+            <span class="prod-price">30.000 COP</span>
+            <a href="https://tienda.hosttohost.co/products/petalos" class="prod-cta">Ver →</a>
+          </div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="assets/producto-toallas.jpg"
+            alt="Toallas desmaquilladoras negras bordadas con la palabra Makeup, junto al lavamanos"
+            loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <h3 class="prod-name">Toallas desmaquillantes</h3>
+          <p class="prod-note">La toalla negra que no se mancha.</p>
+          <div class="prod-foot">
+            <span class="prod-price">15.000 COP</span>
+            <a href="https://tienda.hosttohost.co/products/toallas-desmaquillantes" class="prod-cta">Ver →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="products-footer">
+      <a href="https://tienda.hosttohost.co/" class="btn-shop">Ver los recomendados de Mafe →</a>
+    </div>
+  </section>
+
+  <section class="historia" id="sobre">
+    <img class="historia-img" src="assets/uno-a-uno.jpg"
+      alt="Mafe en el balcón de su cabaña en Guatapé, frente al lago"
+      loading="lazy" decoding="async" width="2000" height="1498">
+
+    <div class="historia-texto">
+      <p class="c-label s-label">Mi historia</p>
+      <h2 class="historia-h">9 años de errores.<br><em>Para que no sean los tuyos.</em></h2>
+      <p class="historia-p">Arquitecta de formación, anfitriona por vocación. Kabine en Guatapé fue la primera. Hoy son 4. Todo lo que está acá pasó primero por mis propias habitaciones.</p>
+      <p class="historia-p">No construí esto para vender productos. Lo construí porque pasé demasiado tiempo buscando lo que ahora puedes encontrar en un solo lugar.</p>
+      <blockquote class="historia-quote">“Un espacio bonito y un espacio que funciona no son lo mismo.”</blockquote>
+      <a href="https://wa.me/573004564972?text=Hola%20Mafe%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20preguntarte%20algo." target="_blank" rel="noopener" class="historia-cta">
+        <span>Escríbeme por WhatsApp</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+    </div>
   </section>
 
   <!-- LEAD MAGNET -->
   <section class="lead" id="lead">
     <div class="lead-left" data-reveal>
-      <p class="c-label c-label--cream s-label">Guía gratuita</p>
-      <h2 class="lead-h2">La checklist de los 5 esenciales<br>que tu propiedad necesita<br><em>antes del próximo check-in.</em></h2>
-      <p class="lead-p">Cada uno de estos esenciales lo aprendí después de una estadía que salió mal. Te mando la checklist gratis — para que no tengas que descubrirlos a las malas.</p>
+      <p class="c-label c-label--cream s-label">Gratis, a tu correo</p>
+      <h2 class="lead-h2">Todo esto te lo llevas <em>sin pagar nada.</em></h2>
+      <p class="lead-p">Cada una la escribí después de una estadía que salió mal. Déjame tu correo y te las mando — para que no tengas que descubrirlas a las malas.</p>
+
+      <div class="collage" aria-hidden="true">
+        <article class="cl cl--1">
+          <span class="cl-k">Checklist</span>
+          <span class="cl-h">Los 5 esenciales</span>
+          <ul class="cl-list"><li>Antes del próximo check-in</li></ul>
+        </article>
+        <article class="cl cl--2">
+          <span class="cl-k">Lista</span>
+          <span class="cl-h">Qué comprar primero</span>
+          <ul class="cl-list"><li>Para tu primer alojamiento</li></ul>
+        </article>
+        <article class="cl cl--3">
+          <span class="cl-k">Plantilla</span>
+          <span class="cl-h">Manual de bienvenida</span>
+          <ul class="cl-list"><li>Listo para personalizar</li></ul>
+        </article>
+        <article class="cl cl--4">
+          <span class="cl-k">Test · 3 min</span>
+          <span class="cl-h">Audita tu anuncio</span>
+          <ul class="cl-list"><li>Tu puntaje en el algoritmo</li></ul>
+        </article>
+        <article class="cl cl--5">
+          <span class="cl-k">8 preguntas</span>
+          <span class="cl-h">¿En qué etapa estás?</span>
+          <ul class="cl-list"><li>Y cuál es tu próximo paso</li></ul>
+        </article>
+      </div>
     </div>
+
     <div class="lead-right" data-reveal>
       <div class="lead-form-wrap">
-        <p class="lead-form-hand">"Ojalá alguien me los hubiese dicho al principio."</p>
+        <p class="lead-form-hand">“Ojalá alguien me hubiera dado esto al principio.”</p>
         <form id="lead-form">
           <div class="form-row">
             <div class="form-field">
               <label for="lead-email">Tu correo</label>
               <input class="form-input" id="lead-email" name="email_address" type="email" placeholder="mafe@ejemplo.com" aria-label="Correo electrónico" required>
             </div>
-            <button class="form-btn" type="submit">Quiero la lista →</button>
+            <button class="form-btn" type="submit">Mandame todo →</button>
           </div>
           <p id="lead-form-msg" style="display:none;margin-top:1rem;font-size:1.4rem;"></p>
         </form>
@@ -1311,7 +1669,7 @@
                 msg.textContent = 'Algo salió mal. Intentá de nuevo.';
                 msg.style.color = '#c0392b';
                 btn.disabled = false;
-                btn.textContent = 'Quiero la lista →';
+                btn.textContent = 'Mandame todo →';
               }
             })
             .catch(function() {
@@ -1319,249 +1677,47 @@
               msg.textContent = 'Error de red. Intentá de nuevo.';
               msg.style.color = '#c0392b';
               btn.disabled = false;
-              btn.textContent = 'Quiero la lista →';
+              btn.textContent = 'Mandame todo →';
             });
           });
         </script>
-        <p class="form-privacy">La abrís al instante y también te la mando al correo. Al suscribirte aceptás la <a href="/privacidad">política de privacidad</a>.</p>
+        <p class="form-privacy">La abrís al instante y también te la mando al correo. Al suscribirte aceptas la <a href="/privacidad">política de privacidad</a>.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- PRODUCTS — pinned horizontal shelf -->
-  <section class="products-section" id="tienda">
-    <div class="products-header">
-      <div>
-        <p class="c-label s-label">La tienda</p>
-        <h2 class="s-h2">Lo que uso en<br>mis propios <em>Airbnbs.</em></h2>
-      </div>
-      <p class="s-body">Cada producto pasó por mis propiedades antes de llegar a la tuya. Si no lo volvería a comprar, no está en la tienda.</p>
-    </div>
-
-    <div class="products-track">
-      <article class="prod">
-        <div class="prod-img-wrap">
-          <img class="prod-img"
-            src="assets/producto-copas.jpg"
-            alt="Copa de vino dorada sobre mesa de madera oscura, a la luz de una vela">
-        </div>
-        <div class="prod-body">
-          <span class="prod-tag">La elección de Mafe</span>
-          <h3 class="prod-name">Copas sin drama</h3>
-          <p class="prod-note">Pack de 2 · Sobreviven cientos de estadías.</p>
-          <div class="prod-foot">
-            <span class="prod-price">100.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/vasos-irrompibles" class="prod-cta">Ver →</a>
-          </div>
-        </div>
-      </article>
-      <article class="prod">
-        <div class="prod-img-wrap">
-          <img class="prod-img"
-            src="assets/producto-petalos.jpg"
-            alt="Pétalos de rosa rojos sobre una cama tendida en tonos crema">
-        </div>
-        <div class="prod-body">
-          <span class="prod-tag">Lo volvería a comprar</span>
-          <h3 class="prod-name">Pétalos que celebran</h3>
-          <p class="prod-note">100 por pack · De reserva a ocasión especial.</p>
-          <div class="prod-foot">
-            <span class="prod-price">30.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/petalos" class="prod-cta">Ver →</a>
-          </div>
-        </div>
-      </article>
-      <article class="prod">
-        <div class="prod-img-wrap">
-          <img class="prod-img"
-            src="assets/producto-toallas.jpg"
-            alt="Toallas desmaquilladoras negras bordadas con la palabra Makeup, junto al lavamanos">
-        </div>
-        <div class="prod-body">
-          <span class="prod-tag">Disponible en Colombia</span>
-          <h3 class="prod-name">Toallas desmaquilladoras</h3>
-          <p class="prod-note">Sin manchas permanentes.</p>
-          <div class="prod-foot">
-            <span class="prod-price">15.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/toallas-desmaquillantes" class="prod-cta">Ver →</a>
-          </div>
-        </div>
-      </article>
-      <article class="prod">
-        <div class="prod-img-wrap">
-          <img class="prod-img"
-            src="assets/producto-cubiertos.jpg"
-            alt="Set de cubiertos dorados sobre mesa de madera oscura con plato negro">
-        </div>
-        <div class="prod-body">
-          <span class="prod-tag">Favorito de anfitriones</span>
-          <h3 class="prod-name">Cubiertos negros</h3>
-          <p class="prod-note">4 puestos completos · El detalle que diferencia.</p>
-          <div class="prod-foot">
-            <span class="prod-price">98.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/cuberteria" class="prod-cta">Ver →</a>
-          </div>
-        </div>
-      </article>
-      <article class="prod prod-end">
-        <a href="https://tienda.hosttohost.co/" class="prod-end-link">
-          <span class="prod-end-serif">Esto es solo el comienzo.</span>
-          <span class="btn-shop">Ver toda la tienda →</span>
-        </a>
-      </article>
-    </div>
-
-    <div class="products-footer">
-      <a href="https://tienda.hosttohost.co/" class="btn-shop">Ver toda la tienda →</a>
-    </div>
-  </section>
-
-  <!-- ECOSYSTEM REVEAL — Qué es Host-to-Host -->
-  <section class="ecosystem" id="que-es">
-    <div class="ecosystem-inner">
-      <h2 class="eco-h2">Una forma más simple<br>de ser <em>anfitrión.</em></h2>
-      <p class="eco-sub">Ya hicimos la investigación. Los proveedores, los productos, los errores. Para que vos no tengas que empezar desde cero.</p>
-
-      <div class="eco-pillars-grid">
-
-        <div class="eco-pillar db-outer-dark">
-          <div class="db-inner-dark">
-            <span class="eco-pillar-num">01</span>
-            <h3 class="eco-pillar-h">Productos</h3>
-            <p class="eco-pillar-p">Seleccionados después de años de uso real en propiedades activas. Diseñados para hospitalidad, no para el hogar.</p>
-            <a href="https://tienda.hosttohost.co/" class="eco-pillar-cta">Ver la tienda →</a>
-          </div>
-        </div>
-
-        <div class="eco-pillar db-outer-dark">
-          <div class="db-inner-dark">
-            <span class="eco-pillar-num">02</span>
-            <h3 class="eco-pillar-h">Recursos</h3>
-            <p class="eco-pillar-p">Guías, listas y contenido semanal sobre lo que funciona en el hosting colombiano. Sin teoría. Sin relleno.</p>
-            <a href="/recursos" class="eco-pillar-cta">Ver recursos →</a>
-          </div>
-        </div>
-
-        <div class="eco-pillar db-outer-dark">
-          <div class="db-inner-dark">
-            <span class="eco-pillar-num">03</span>
-            <h3 class="eco-pillar-h">Coaching</h3>
-            <p class="eco-pillar-p">Para quienes quieren acompañamiento directo. Empezá con el diagnóstico gratis: en 2 minutos te digo en qué etapa estás y cuál es tu próximo paso.</p>
-            <a href="/diagnostico/" class="eco-pillar-cta">Hacer el diagnóstico gratis →</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- MAFE — Proof the system works -->
-  <section class="mafe" id="sobre">
-    <div class="mafe-img-wrap db-outer-light">
-      <div class="db-inner-light mafe-media" style="padding: 0;">
-        <img class="mafe-img"
-          src="assets/sobre-mafe.jpg"
-          alt="Mafe, fundadora de Host-to-Host">
-      </div>
-      <div class="mafe-badge"><span class="mafe-badge-n">9</span><span class="mafe-badge-l">Años</span></div>
-    </div>
-    <div class="mafe-content">
-      <h2 class="mafe-h2">Nueve años de errores.<br><em>Para que no sean los tuyos.</em></h2>
-      <p class="mafe-p">Arquitecta de formación, anfitriona por vocación. Kabine en Guatapé fue la primera propiedad. Hoy son cuatro en Medellín. Todo lo que está en Host-to-Host pasó primero por mis propias habitaciones.</p>
-      <p class="mafe-p">No construí esto para vender productos. Lo construí porque pasé demasiados fines de semana buscando lo que ahora podés encontrar en un lugar.</p>
-      <blockquote class="mafe-quote">"Un espacio bonito y un espacio que funciona no son lo mismo."</blockquote>
-      <a href="#" class="btn-nested" data-magnetic>
-        <span>Escribime por WhatsApp</span>
-        <span class="btn-nested-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </span>
-      </a>
     </div>
   </section>
 
   <!-- FAQ -->
   <section class="faq" id="faq">
-    <h2 class="s-h2" style="text-align: center;">Lo que más<br>nos <em>preguntan.</em></h2>
+    <h2 class="s-h2" style="text-align: center;">Lo que más<br>me <em>preguntan.</em></h2>
     <div class="faq-grid">
-
       <div class="faq-item db-outer-light">
         <div class="db-inner-light">
           <button class="faq-btn" aria-expanded="false">
-            <span class="faq-q">¿Hacen envíos a toda Colombia?</span>
+            <span class="faq-q">¿Cómo funciona la asesoría uno a uno?</span>
             <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg>
           </button>
-          <div class="faq-body"><div class="faq-body-inner"><p class="faq-a">Sí. Trabajamos con operadores logísticos que cubren las principales ciudades. Los tiempos varían según el destino.</p></div></div>
+          <div class="faq-body"><div class="faq-body-inner"><p class="faq-a">Hay dos opciones: el Diagnóstico de 30 minutos ($190.000) y la sesión completa de una hora ($380.000). Las dos son por Google Meet y se pagan antes de agendar. Atiendo martes, miércoles y jueves entre 7:00 y 11:00 de la mañana, hora de Colombia. Los detalles están en <a href="/coaching#sesion">Aprende</a>.</p></div></div>
         </div>
       </div>
-
       <div class="faq-item db-outer-light">
         <div class="db-inner-light">
           <button class="faq-btn" aria-expanded="false">
-            <span class="faq-q">¿Tienen precios especiales para volumen?</span>
+            <span class="faq-q">¿Las clases ya están disponibles?</span>
             <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg>
           </button>
-          <div class="faq-body"><div class="faq-body-inner"><p class="faq-a">Si tenés más de una propiedad o necesitás cantidades mayores, escribinos por WhatsApp y te armamos una cotización.</p></div></div>
+          <div class="faq-body"><div class="faq-body-inner"><p class="faq-a">Todavía no, las estoy grabando. En cada una hay un botón para decirme que te interesa — así sé cuál grabar primero y te aviso apenas salga.</p></div></div>
         </div>
       </div>
-
       <div class="faq-item db-outer-light">
         <div class="db-inner-light">
           <button class="faq-btn" aria-expanded="false">
-            <span class="faq-q">¿Qué métodos de pago aceptan?</span>
+            <span class="faq-q">¿Ya puedo comprar los productos?</span>
             <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg>
           </button>
-          <div class="faq-body"><div class="faq-body-inner"><p class="faq-a">Tarjeta de crédito, débito, y transferencias bancarias. Todo procesado de forma segura a través de la plataforma.</p></div></div>
+          <div class="faq-body"><div class="faq-body-inner"><p class="faq-a">Todavía no. La tienda está montada pero el inventario viene en camino. En cada producto hay un «Avísame»: déjame tu correo ahí y te escribo cuando llegue.</p></div></div>
         </div>
       </div>
-
-      <div class="faq-item db-outer-light">
-        <div class="db-inner-light">
-          <button class="faq-btn" aria-expanded="false">
-            <span class="faq-q">¿Cómo sé que los productos son de buena calidad?</span>
-            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg>
-          </button>
-          <div class="faq-body"><div class="faq-body-inner"><p class="faq-a">Cada producto pasó por nuestras propias propiedades antes de entrar a la tienda. Si no lo volvería a comprar, no lo vendemos.</p></div></div>
-        </div>
-      </div>
-
-      <div class="faq-item db-outer-light">
-        <div class="db-inner-light">
-          <button class="faq-btn" aria-expanded="false">
-            <span class="faq-q">¿Qué garantías tienen los productos?</span>
-            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg>
-          </button>
-          <div class="faq-body"><div class="faq-body-inner"><p class="faq-a">Si algún producto llega en mal estado o no es lo que esperabas, nos escribís y lo resolvemos. Sin vueltas.</p></div></div>
-        </div>
-      </div>
-
-      <div class="faq-item db-outer-light">
-        <div class="db-inner-light">
-          <button class="faq-btn" aria-expanded="false">
-            <span class="faq-q">¿Cómo funciona el coaching?</span>
-            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"/></svg>
-          </button>
-          <div class="faq-body"><div class="faq-body-inner"><p class="faq-a">Hay dos opciones: el Diagnóstico de 30 minutos ($190.000) y la sesión completa de una hora ($380.000). Las dos son por Google Meet y se pagan antes de agendar. Los detalles están en la <a href="/coaching">página de coaching</a>.</p></div></div>
-        </div>
-      </div>
-
     </div>
-  </section>
-
-  <!-- FINAL CTA — massive editorial close -->
-  <section class="final-cta">
-    <h2 class="final-cta-h">Empezá con los 5 esenciales.<br><em>Gratis, en tu correo.</em></h2>
-    <a href="#lead" class="btn-nested" data-magnetic>
-      <span>Quiero la lista</span>
-      <span class="btn-nested-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </span>
-    </a>
   </section>
 
   <!-- FOOTER -->
@@ -1575,8 +1731,7 @@
         <p class="f-h">Servicios</p>
         <ul class="f-links">
           <li><a href="https://tienda.hosttohost.co/">Productos</a></li>
-          <li><a href="/recursos">Recursos</a></li>
-          <li><a href="/coaching">Coaching</a></li>
+          <li><a href="/coaching">Aprende</a></li>
         </ul>
       </div>
       <div>
@@ -1654,27 +1809,15 @@
 
       const EASE = 'power4.out';
 
-      // — HERO entrance: photo settles, line-masked headline —
+      // — HERO: aparece entero; el texto va compuesto dentro de la foto —
       document.fonts.ready.then(() => {
-        gsap.set(['.hero-content', '.hero-media', '.hero-note'], { visibility: 'visible' });
-
-        const tl = gsap.timeline({ defaults: { ease: EASE } });
-        tl.from('.hero-media', { autoAlpha: 0, duration: 1.6, ease: 'power2.out' }, 0)
-          .from('.hero-img', { scale: 1.12, duration: 2.2, ease: 'power3.out' }, 0)
-          .from('.hero-content .c-label', { y: 24, autoAlpha: 0, duration: 0.9 }, 0.35);
-
-        if (window.matchMedia('(max-width: 768px)').matches) {
-          // SplitText honors the (CSS-hidden) <br>s as forced line breaks on mobile,
-          // stranding orphan words — animate the headline as one block instead.
-          tl.from('.hero-h1', { y: 32, autoAlpha: 0, duration: 1.1 }, 0.45);
-        } else {
-          const split = SplitText.create('.hero-h1', { type: 'lines', mask: 'lines' });
-          tl.from(split.lines, { yPercent: 115, duration: 1.2, stagger: 0.1 }, 0.45);
-        }
-
-        tl.from('.hero-sub', { y: 28, autoAlpha: 0, duration: 1 }, 0.95)
-          .from('.hero-ctas', { y: 24, autoAlpha: 0, duration: 0.9 }, 1.1)
-          .from('.hero-note', { y: 30, autoAlpha: 0, rotation: -2, duration: 1 }, 1.35);
+        gsap.set(['.hero-kicker', '.hero-h1', '.hero-doors'], { visibility: 'visible' });
+        gsap.timeline({ defaults: { ease: EASE } })
+          .from('.hero-img', { autoAlpha: 0, scale: 1.06, duration: 1.6 }, 0)
+          .from('.hero-kicker', { y: 18, autoAlpha: 0, duration: 0.8 }, 0.4)
+          .from('.hero-h1 .h1-top', { y: 24, autoAlpha: 0, duration: 0.9 }, 0.5)
+          .from('.hero-h1 .h1-hand', { y: 28, autoAlpha: 0, duration: 1 }, 0.75)
+          .from('.hero-doors .door', { y: 22, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.95);
       });
 
       // — Generic reveals (lead magnet) —
