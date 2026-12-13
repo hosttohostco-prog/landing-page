@@ -426,7 +426,7 @@
     }
     .tl-svc {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(27rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(27rem, 100%), 1fr));
       gap: 1.6rem;
       margin-top: 2rem;
     }
@@ -568,7 +568,7 @@
 
     .clases-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
       gap: 2.4rem;
       align-items: stretch;
     }
@@ -619,6 +619,10 @@
     .uno {
       position: relative;
       display: grid;
+      /* minmax(0,1fr) y no el 'auto' implicito: con 'auto' la columna crece
+         hasta el min-content de .uno-opts (2 x 26rem) y en un telefono el
+         bloque entero se sale de la pantalla y se recorta. */
+      grid-template-columns: minmax(0, 1fr);
       align-items: center;
       min-height: 78vh;
       padding: 10rem 6.4rem;
@@ -715,7 +719,7 @@
     .uno .btn-pill { margin-top: 2.8rem; }
     .uno-opts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
       gap: 1.6rem;
       margin-top: 3.2rem;
       max-width: 60rem;
@@ -1003,6 +1007,12 @@
 
       .how { padding: 0 2.4rem 8rem; }
       .how-inner { padding-top: 8rem; }
+    }
+
+    /* Movil: pisos de legibilidad. Va al final para no pelear por orden
+       con las reglas base que se declaran mas abajo en la hoja. */
+    @media (max-width: 768px) {
+      .cab-meta { font-size: 1.25rem; }
     }
   </style>
 </head>
@@ -1308,6 +1318,9 @@
 
       // — Smooth scroll (Lenis driving ScrollTrigger) —
       const lenis = new Lenis({ lerp: 0.12 });
+      // El menu movil necesita poder frenarlo: con Lenis andando,
+      // overflow:hidden no alcanza para bloquear el scroll de atras.
+      window.lenis = lenis;
       lenis.on('scroll', (e) => {
         ScrollTrigger.update();
         updateNav(e.scroll);
@@ -1422,5 +1435,6 @@
       select('teen');
     })();
   </script>
+  <script src="../assets/nav-movil.js" defer></script>
 </body>
 </html>

@@ -63,6 +63,9 @@ body::after {
 }
 
 img { display: block; max-width: 100%; }
+/* nada de palabras largas ni medios que empujen la pagina a lo ancho */
+img, svg, video, iframe { max-width: 100%; }
+body { overflow-wrap: break-word; -webkit-text-size-adjust: 100%; }
 a { color: inherit; text-decoration: none; }
 
 .visually-hidden {
@@ -215,18 +218,170 @@ a { color: inherit; text-decoration: none; }
 .f-leg a { font-size: 1.3rem; color: rgba(252,243,233,0.25); transition: color 0.3s; }
 .f-leg a:hover { color: rgba(252,243,233,0.5); }
 
+/* ── MENU MOVIL — el boton y la capa viven aqui para todas las paginas ──
+   El boton se inyecta por JS (nav-movil.js) para no tocar el marcado de
+   las 10 paginas. En escritorio esta oculto y la capa nunca se abre. */
+.nav-toggle-li { display: none; }
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-right: -0.8rem;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.nav--dark .nav-toggle { color: var(--cream); }
+.nav-toggle-bars { display: block; width: 2rem; height: 1.4rem; position: relative; }
+.nav-toggle-bars::before,
+.nav-toggle-bars::after,
+.nav-toggle-bars span {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.35s cubic-bezier(0.32,0.72,0,1), opacity 0.2s;
+}
+.nav-toggle-bars::before { top: 0; }
+.nav-toggle-bars span { top: 50%; margin-top: -0.75px; }
+.nav-toggle-bars::after { bottom: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(6.25px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars span { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-6.25px) rotate(-45deg); }
+
+.nav-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 12rem 3.2rem 6rem;
+  background: var(--cream);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.nav-menu[data-dark="1"] { background: var(--ink-bg, #2B2826); }
+.nav-menu.open { opacity: 1; visibility: visible; }
+.nav-menu a {
+  display: block;
+  padding: 1.8rem 0;
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(64,62,63,0.1);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease 0.08s, transform 0.4s cubic-bezier(0.32,0.72,0,1) 0.08s;
+}
+.nav-menu[data-dark="1"] a { color: var(--cream); border-bottom-color: rgba(252,243,233,0.14); }
+.nav-menu.open a { opacity: 1; transform: none; }
+.nav-menu a:nth-child(2) { transition-delay: 0.14s; }
+.nav-menu a:nth-child(3) { transition-delay: 0.2s; }
+.nav-menu a.nav-menu-cta {
+  margin-top: 2.4rem;
+  padding: 1.8rem 2.4rem;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white, #fff);
+  background: var(--coral-d);
+  border: none;
+  border-radius: 10rem;
+}
+body.nav-open { overflow: hidden; }
+/* Con el menu abierto la pildora de la barra sobra: el menu ya trae la suya */
+.nav-cta { transition: background 0.4s cubic-bezier(0.32,0.72,0,1), opacity 0.25s ease !important; }
+/* el !important es para ganarle al `opacity: 1 !important` de .nav-cta,
+   que esta ahi para que el enlace no herede el 0.65 de .nav-links a */
+body.nav-open .nav-cta { opacity: 0 !important; pointer-events: none; }
+
+/* ── NAV — el menu se cierra antes que el resto del layout ──
+   "Los recomendados de Mafe" + "Aprende" + la pildora suman ~550px: debajo
+   de 1000px la barra queda apretada y la pildora se parte en dos lineas.
+   Por eso el corte del nav es 1000 y no 768, como el del resto. */
+@media (max-width: 1000px) {
+  .nav { padding: 1.6rem 2.4rem; }
+  .nav--scrolled { padding: 1.2rem 2.4rem; }
+  .nav-logo { display: inline-flex; align-items: center; min-height: 4.4rem; }
+  .nav-logo img { height: 3.6rem; }
+  .nav--scrolled .nav-logo img { height: 3.2rem; }
+
+  /* Sin JS, la pildora es el ultimo <li> y se queda sola, como antes. Con JS
+     se agrega el boton al final y las dos clases devuelven la visibilidad;
+     van en reglas propias a proposito, para que ningun navegador viejo
+     tumbe el grupo entero. */
+  .nav-links { gap: 0.8rem; }
+  .nav-links li:not(:last-child) { display: none; }
+  .nav-links li.nav-li-cta { display: block; }
+  .nav-links li.nav-toggle-li { display: block; }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 4.2rem;
+    padding: 0 2.2rem;
+    font-size: 1.3rem;
+    white-space: nowrap;
+  }
+  .nav-toggle { display: inline-flex; }
+}
+
 /* ── SHARED RESPONSIVE ── */
 @media (max-width: 768px) {
-  html { font-size: 56.25%; }
-  .nav { padding: 2rem 2.4rem; }
-  .nav--scrolled { padding: 1.2rem 2.4rem; }
-  /* Hide text links on mobile but keep the CTA pill visible */
-  .nav-links li:not(:last-child) { display: none; }
+  /* 1rem = 10px, igual que en escritorio. Antes bajaba a 9px (56.25%), que
+     dejaba el cuerpo en 14.4px y las etiquetas en 10px: ilegible en un
+     telefono. Los titulares ya se achican solos con clamp() y vw. */
+  html { font-size: 62.5%; }
 
-  .btn-pill { width: 100%; justify-content: center; }
+  .nav { padding: 1.6rem 2rem; }
+  .nav--scrolled { padding: 1.2rem 2rem; }
+  .nav-logo img { height: 3.4rem; }
+  .nav--scrolled .nav-logo img { height: 3rem; }
+  .nav-cta { padding: 0 2rem; font-size: 1.25rem; }
+
+  /* Las etiquetas largas ("¿Tienes una duda puntual? Reserva un 1:1") no caben
+     en una linea de 375px: aqui el boton deja de ser nowrap y envuelve. */
+  .btn-pill {
+    width: 100%;
+    justify-content: center;
+    min-height: 4.8rem;
+    padding: 1.6rem 2.4rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  /* Piso de legibilidad para las etiquetas chiquitas en mayuscula.
+     En pantalla grande 1.15rem se lee bien; a 30cm de la cara, no. */
+  .c-label, .s-label { font-size: 1.25rem; letter-spacing: 0.18em; }
+  .f-h { font-size: 1.2rem; letter-spacing: 0.14em; }
+
+  /* iOS hace zoom en la pagina al enfocar un campo de menos de 16px.
+     Va con !important porque los <style> de cada pagina se cargan despues
+     de este archivo y sus clases (.optin-input, .magnet-input, .q-input)
+     ganarian por especificidad. */
+  input, select, textarea { font-size: 16px !important; }
+
 
   .footer { padding: 8rem 2.4rem 4rem; }
   .footer-top { grid-template-columns: 1fr; gap: 4rem; }
   .footer-bt { flex-direction: column; gap: 1.6rem; }
-  .f-leg { flex-direction: column; align-items: center; gap: 1rem; }
+  /* Enlaces del pie: 44px de alto para el pulgar. Se le quita margen al <li>
+     para que el area de toque crezca sin estirar el pie. */
+  .f-links li { margin-bottom: 0; }
+  .f-links a { display: inline-flex; align-items: center; min-height: 4.4rem; }
+  .f-leg { flex-direction: column; align-items: center; gap: 0; }
+  .f-leg a { display: inline-flex; align-items: center; min-height: 4.4rem; }
 }

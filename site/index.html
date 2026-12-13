@@ -399,7 +399,8 @@
     .shop-link svg { width: 1.6rem; height: 1.6rem; }
 
     /* fichas parejas: misma altura, precios alineados */
-    .prod { display: flex; flex-direction: column; }
+    .prod { display: flex; flex-direction: column; position: relative; }
+    .prod-img { transition: transform 0.25s cubic-bezier(0.32,0.72,0,1); }
     .prod-img-wrap { background: rgba(86,96,65,0.08); }
     .prod-body { display: flex; flex-direction: column; flex: 1; padding: 1.8rem 0 0; }
     #tienda .prod-name { color: var(--ink); margin: 0; }
@@ -1313,6 +1314,23 @@
       .faq-a { padding: 0 2.4rem 2rem; }
 
       .final-cta { padding: 12rem 2.4rem; }
+
+      /* Etiquetas chiquitas: piso de legibilidad en telefono */
+      .door-k { font-size: 1.25rem; }
+      .cl-k { font-size: 1.2rem; }
+      .form-field label { font-size: 1.2rem; }
+      .ty-sub { font-size: 1.45rem; }
+
+      /* La tarjeta entera abre el producto: en un telefono "Ver →" solo es
+         un blanco de 19px de alto, imposible de acertar con el pulgar.
+         Solo aqui: en escritorio la estanteria horizontal se queda igual. */
+      .prod-cta::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+      .prod:active .prod-img { transform: scale(0.985); }
+      .prod-foot { min-height: 4.4rem; }
+      .prod-cta { font-size: 1.4rem; }
+      .prod-price { font-size: 1.5rem; }
+      .prod-note { font-size: 1.5rem; }
+
     }
     /* —— Thank-you popup (lead form success) —— */
     .ty-overlay {
@@ -1398,6 +1416,14 @@
     /* labels del brand kit: Archivo, mayuscula, tracking ancho */
     .c-label, .s-label { font-family: var(--font-label); font-weight: 600; letter-spacing: 0.2em; }
 
+
+    /* Movil del popup de gracias. Va al final a proposito: las reglas .ty-*
+       se declaran despues del bloque responsive de arriba y lo pisaban. */
+    @media (max-width: 768px) {
+      .ty-close { width: 4.4rem; height: 4.4rem; top: 0.6rem; right: 0.6rem; }
+      .ty-dialog { padding: 4.8rem 2.8rem 3.2rem; }
+      .ty-link { padding: 1.6rem 2.8rem; font-size: 1.35rem; }
+    }
   </style>
   <!-- MailerLite Universal -->
   <script>(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2447022');</script>
@@ -1469,7 +1495,7 @@
           <p class="prod-note">Nunca más vidrio roto a las 11 de la noche.</p>
           <div class="prod-foot">
             <span class="prod-price">100.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/vasos-irrompibles" class="prod-cta">Ver →</a>
+            <a href="https://tienda.hosttohost.co/products/vasos-irrompibles" class="prod-cta" aria-label="Ver Copas de vino irrompibles en la tienda">Ver →</a>
           </div>
         </div>
       </article>
@@ -1485,7 +1511,7 @@
           <p class="prod-note">Para que la mesa se vea pensada.</p>
           <div class="prod-foot">
             <span class="prod-price">98.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/cuberteria" class="prod-cta">Ver →</a>
+            <a href="https://tienda.hosttohost.co/products/cuberteria" class="prod-cta" aria-label="Ver Cubertería en la tienda">Ver →</a>
           </div>
         </div>
       </article>
@@ -1501,7 +1527,7 @@
           <p class="prod-note">Una cocina lista para cocinar, no solo para hervir agua.</p>
           <div class="prod-foot">
             <span class="prod-price">80.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/utensilios-de-cocina" class="prod-cta">Ver →</a>
+            <a href="https://tienda.hosttohost.co/products/utensilios-de-cocina" class="prod-cta" aria-label="Ver Utensilios de cocina en la tienda">Ver →</a>
           </div>
         </div>
       </article>
@@ -1517,7 +1543,7 @@
           <p class="prod-note">La zona de afuera que alarga la estadía.</p>
           <div class="prod-foot">
             <span class="prod-price">90.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/utensilios-bbq" class="prod-cta">Ver →</a>
+            <a href="https://tienda.hosttohost.co/products/utensilios-bbq" class="prod-cta" aria-label="Ver Utensilios BBQ en la tienda">Ver →</a>
           </div>
         </div>
       </article>
@@ -1533,7 +1559,7 @@
           <p class="prod-note">El detalle que cambia la primera impresión.</p>
           <div class="prod-foot">
             <span class="prod-price">80.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/velas" class="prod-cta">Ver →</a>
+            <a href="https://tienda.hosttohost.co/products/velas" class="prod-cta" aria-label="Ver Velas en la tienda">Ver →</a>
           </div>
         </div>
       </article>
@@ -1549,7 +1575,7 @@
           <p class="prod-note">Para el aniversario que no te avisaron.</p>
           <div class="prod-foot">
             <span class="prod-price">30.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/petalos" class="prod-cta">Ver →</a>
+            <a href="https://tienda.hosttohost.co/products/petalos" class="prod-cta" aria-label="Ver Pétalos en la tienda">Ver →</a>
           </div>
         </div>
       </article>
@@ -1565,7 +1591,7 @@
           <p class="prod-note">La toalla negra que no se mancha.</p>
           <div class="prod-foot">
             <span class="prod-price">15.000 COP</span>
-            <a href="https://tienda.hosttohost.co/products/toallas-desmaquillantes" class="prod-cta">Ver →</a>
+            <a href="https://tienda.hosttohost.co/products/toallas-desmaquillantes" class="prod-cta" aria-label="Ver Toallas desmaquillantes en la tienda">Ver →</a>
           </div>
         </div>
       </article>
@@ -1789,6 +1815,9 @@
 
       // — Smooth scroll (Lenis driving ScrollTrigger) —
       const lenis = new Lenis({ lerp: 0.12 });
+      // El menu movil necesita poder frenarlo: con Lenis andando,
+      // overflow:hidden no alcanza para bloquear el scroll de atras.
+      window.lenis = lenis;
       lenis.on('scroll', (e) => {
         ScrollTrigger.update();
         updateNav(e.scroll);
@@ -1987,5 +2016,6 @@
     })();
   </script>
 
+  <script src="assets/nav-movil.js" defer></script>
 </body>
 </html>

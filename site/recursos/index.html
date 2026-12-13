@@ -381,6 +381,22 @@
     .q-title em, .hero-h1 em, .banner-h em, .legal-h1 em, .optin-h1 em {
       font-style: normal; font-weight: 600;
     }
+
+    /* ── Movil ── va al final para no pelear por orden con las reglas base ── */
+    @media (max-width: 768px) {
+      /* La tarjeta entera abre el recurso: "Hacer el diagnostico" por si solo
+         es un blanco de 21px de alto. Solo en telefono; en escritorio la
+         tarjeta se queda como esta. */
+      .card { position: relative; }
+      .card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+      .card-link { min-height: 4.4rem; }
+
+      .badge { font-size: 1.2rem; }
+      .magnet-eyebrow { font-size: 1.2rem; }
+      .magnet-close { width: 4.4rem; height: 4.4rem; top: 0.6rem; right: 0.6rem; }
+      .magnet-dialog { padding: 4.8rem 2.8rem 3.2rem; }
+      .magnet-privacy { font-size: 1.25rem; }
+    }
   </style>
   <script src="/assets/track.js"></script>
 </head>
@@ -638,6 +654,9 @@
 
       // — Smooth scroll (Lenis driving ScrollTrigger) —
       const lenis = new Lenis({ lerp: 0.12 });
+      // El menu movil necesita poder frenarlo: con Lenis andando,
+      // overflow:hidden no alcanza para bloquear el scroll de atras.
+      window.lenis = lenis;
       lenis.on('scroll', (e) => {
         ScrollTrigger.update();
         updateNav(e.scroll);
@@ -808,5 +827,6 @@
       });
     })();
   </script>
+  <script src="../assets/nav-movil.js" defer></script>
 </body>
 </html>
